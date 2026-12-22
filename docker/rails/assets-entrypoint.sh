@@ -26,7 +26,7 @@ case "$target" in
     yarn install
     ;;
   css)
-    while [ ! -f ./node_modules/.yarn-integrity ]; do
+    while [ ! -f ./node_modules/.yarn-state.yml ]; do
         echo "Waiting for yarn install"
         sleep 1
     done
