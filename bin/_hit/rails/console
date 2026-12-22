@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
-docker compose --project-directory "$HIT_ROOT_DIR" run \
-  --rm \
-  -e SKIP_INIT=1 \
-  rails \
-  bash -l -c "/usr/local/bin/bundle exec rails c"
+if [ -n "$(docker compose --project-directory "$HIT_ROOT_DIR" ps --quiet --status running rails)" ]; then
+  docker compose --project-directory "$HIT_ROOT_DIR" exec rails bash -l -c "bundle exec rails c"
+else
+  docker compose --project-directory "$HIT_ROOT_DIR" run --rm -e SKIP_INIT=1 rails bash -l -c "bundle exec rails c"
+fi
