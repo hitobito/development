@@ -116,5 +116,8 @@ USER $USERNAME
 ENV HOME=/home/developer
 ENV NODE_PATH=/usr/lib/nodejs
 
+ENV YARN_GLOBAL_FOLDER=/home/developer/.cache/yarn
+RUN mkdir -p "$YARN_GLOBAL_FOLDER" && chmod 777 "$YARN_GLOBAL_FOLDER"
+
 ENTRYPOINT ["rails-entrypoint.sh"]
 CMD [ "rails", "server", "-b", "0.0.0.0" ]
